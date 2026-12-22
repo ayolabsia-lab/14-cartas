@@ -1,2 +1,3 @@
-# 14-cartas
-iO.GENIX · 14 días, 14 cartas (11-24 enero)
+# 14 días, 14 cartas
+
+iO.GENIX · una carta cada mañana del 11 al 24 de enero de 2027.

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14 días, 14 cartas</title>
+<meta name="claude:search" content="Página interactiva de iO.GENIX con 14 cartas, una por día del 11 al 24 de enero. La carta del día aparece boca abajo y se da la vuelta en 3D al tocarla, con destellos dorados; las demás se desbloquean cada mañana. Estilo negro y dorado, como una baraja de cartas coleccionables o un calendario de adviento.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0907;--ink:#f1ebe0;--mute:#a99f8f;--gold:#f2b825;--g1:#ffe7a3;--g2:#c98f1c;--g3:#7a520f}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(120% 60% at 50% 0%,#3a2710 0%,#16100a 45%,var(--bg) 75%) fixed,var(--bg);color:var(--ink);font:16px/1.5 Roboto,system-ui,sans-serif;overflow-x:clip;min-height:100%}
+#dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:max(22px,env(safe-area-inset-top)) 16px 40px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.logo{width:116px;opacity:.95}
+.tit{width:min(70vw,330px);margin:18px 0 8px}
+.tag{margin:0;font-weight:500;font-size:19px;color:var(--ink)}
+.stage{position:relative;width:min(76vw,360px);aspect-ratio:767/1115;margin:30px 0 14px;perspective:1300px}
+.tilt{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .25s ease-out;will-change:transform}
+.float{position:absolute;inset:0;transform-style:preserve-3d;animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.2,.85,.25,1.12);cursor:pointer;border:0;padding:0;background:none;color:inherit;font:inherit;outline-offset:8px;border-radius:7%}
+.flip.on{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:7% / 4.8%;overflow:hidden;border:3px solid transparent;background-clip:padding-box,border-box;background-origin:border-box;box-shadow:0 30px 60px -20px #000,0 0 50px -10px rgba(242,184,37,.35)}
+.back{background-image:radial-gradient(90% 60% at 50% 45%,#221a10,#0f0c09 70%),linear-gradient(140deg,var(--g1),var(--g2) 30%,var(--g3) 55%,var(--g1) 75%,var(--g2));display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:9% 8% 8%}
+.back::before{content:"";position:absolute;inset:4.5%;border:1px solid rgba(242,184,37,.35);border-radius:5% / 3.4%;pointer-events:none}
+.back img{width:42%;opacity:.9}
+.back svg{width:58%}
+.back .d{font-weight:700;letter-spacing:.02em;color:var(--gold);font-size:clamp(15px,4.4vw,20px)}
+.back .n{color:var(--mute);font-size:13px;margin-top:2px}
+.front{transform:rotateY(180deg);background-image:linear-gradient(#111,#111),linear-gradient(140deg,var(--g1),var(--g2) 30%,var(--g3) 55%,var(--g1) 75%,var(--g2))}
+.front img{display:block;width:100%;height:100%;object-fit:cover}
+.glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,236,190,.28),transparent 45%);mix-blend-mode:screen;opacity:var(--go,0);transition:opacity .3s}
+.sheen{position:absolute;inset:-20%;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,230,160,.35) 50%,transparent 60%);transform:translateX(-120%)}
+.back.wait .sheen{animation:sheen 3.2s ease-in-out infinite 1s}
+@keyframes sheen{40%,100%{transform:translateX(120%)}}
+.lock{opacity:.55}
+.hint{min-height:48px;margin:6px 0 0;color:var(--mute);font-size:15px}
+.hint b{color:var(--ink);font-weight:500}
+.marca{display:none;margin:8px 0 0;padding:16px;border:1px solid rgba(242,184,37,.3);border-radius:14px;background:rgba(20,15,10,.7);width:min(100%,380px)}
+.marca.on{display:block}
+.marca p{margin:0 0 10px}
+.marca form{display:flex;gap:8px;justify-content:center}
+.marca input{width:110px;font:500 16px Roboto,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid #5a4a2c;background:#0f0c09;color:var(--ink);text-align:center}
+button.b,a.b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:linear-gradient(140deg,var(--g1),var(--g2));color:#1a1208;font:700 15px Roboto,sans-serif;text-decoration:none;cursor:pointer}
+button.g{background:transparent;color:var(--ink);border:1px solid #5a4a2c}
+.res{margin-top:10px;font-weight:700;color:var(--gold);font-size:18px}
+h2{font:900 20px Roboto,sans-serif;margin:38px 0 4px}
+.prog{color:var(--mute);margin:0 0 12px;font-size:15px}
+.dots{display:flex;gap:6px;justify-content:center;margin-bottom:16px}
+.dots i{width:16px;height:4px;border-radius:2px;background:#3b3122}
+.dots i.o{background:var(--gold)}
+.rowwrap{position:relative;width:100%}
+.row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 14px;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.mini{flex:none;width:92px;aspect-ratio:767/1115;scroll-snap-align:center;border-radius:9px;border:2px solid #5a4a2c;background:radial-gradient(#221a10,#0f0c09);position:relative;overflow:hidden;cursor:pointer;padding:0;color:var(--ink);font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:transform .2s}
+.mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mini.open{border-color:var(--g2)}
+.mini.cur{border-color:var(--g1);box-shadow:0 0 0 2px rgba(255,231,163,.35),0 0 20px rgba(242,184,37,.35)}
+.mini.lk{opacity:.5;cursor:default}
+.mini .k{font:700 22px Roboto,sans-serif;color:var(--gold)}
+.mini .w{font-size:12px;color:var(--mute)}
+.mini svg{width:46%}
+.mini.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.nav{display:flex;gap:10px;justify-content:center}
+.nav button{width:44px;height:44px;border-radius:50%;border:1px solid #5a4a2c;background:transparent;color:var(--ink);font-size:18px;cursor:pointer}
+.ig{margin-top:34px;padding:22px 18px;border-top:1px solid #3b3122;width:100%}
+.ig p{margin:0 0 12px;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;background:#1d160d;border:1px solid var(--g2);color:var(--ink);padding:12px 18px;border-radius:12px;font-size:15px;transition:.3s;z-index:5;pointer-events:none;width:max-content;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--g1);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.float,.back.wait .sheen{animation:none}.flip{transition:none}.tilt{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="dust"></canvas>
+<main>
+  <img class="logo" src="logo.png" alt="iO.GENIX">
+  <img class="tit" src="titulo.png" alt="14 días, 14 cartas">
+  <p class="tag">¿Llegarás a la última?</p>
+
+  <div class="stage" id="stage">
+    <div class="tilt" id="tilt"><div class="float">
+      <button class="flip" id="flip" aria-label="Dar la vuelta a la carta">
+        <div class="face back wait" id="back">
+          <img src="logo.png" alt="">
+          <svg viewBox="0 0 120 60" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe7a3"/><stop offset=".5" stop-color="#e0a72a"/><stop offset="1" stop-color="#9a6814"/></linearGradient></defs><g fill="url(#gg)"><rect x="4" y="20" width="8" height="20" rx="2"/><rect x="14" y="10" width="11" height="40" rx="2.5"/><rect x="27" y="26" width="66" height="8" rx="2"/><rect x="95" y="10" width="11" height="40" rx="2.5"/><rect x="108" y="20" width="8" height="20" rx="2"/></g></svg>
+          <div><div class="d" id="bd"></div><div class="n" id="bn"></div></div>
+          <div class="sheen"></div><div class="glare"></div>
+        </div>
+        <div class="face front"><img id="fi" alt=""><div class="glare"></div></div>
+      </button>
+    </div></div>
+  </div>
+  <p class="hint" id="hint"></p>
+
+  <div class="marca" id="marca">
+    <p id="mq"></p>
+    <form id="mf"><input id="mv" type="number" inputmode="numeric" min="0" max="300" placeholder="0" aria-label="Número de sentadillas"><button class="b" type="submit">Guardar</button></form>
+    <div class="res" id="mr"></div>
+  </div>
+
+  <h2>Tus 14 cartas</h2>
+  <p class="prog" id="prog"></p>
+  <div class="dots" id="dots"></div>
+  <div class="rowwrap"><div class="row" id="row"></div></div>
+  <div class="nav"><button id="pv" aria-label="Anterior">‹</button><button id="nx" aria-label="Siguiente">›</button></div>
+
+  <div class="ig">
+    <p>¿Has hecho la carta de hoy? Súbelo y etiquétanos.</p>
+    <a class="b" href="https://www.instagram.com/io.genix/" target="_blank" rel="noopener">Abrir @io.genix</a>
+  </div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const C=[["Reto","Tu marca"],["Truco","Plátano al congelador"],["Mito o verdad","«Sin agujetas no ha servido»"],["Juego","Tira un dado"],["Receta","Tortitas de tres"],["Reto a dos","Plancha cara a cara"],["Descanso","Hoy no se entrena"],["Truco","La bolsa, en la puerta"],["Mito o verdad","«Creatina, solo si entrenas»"],["Reto","Baja en tres"],["Receta","Bizcocho en taza"],["Juego","La canción prohibida"],["Juego","Cara o cruz"],["Final","La revancha"]];
+const W=["LUNES","MARTES","MIÉRCOLES","JUEVES","VIERNES","SÁBADO","DOMINGO"],WS=["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"];
+const $=i=>document.getElementById(i);
+const dayName=i=>`${W[i%7]} ${11+i}`;
+const img=i=>`c/${String(i+1).padStart(2,"0")}.jpg`;
+const store={get(k,d){try{const v=localStorage.getItem("io14_"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("io14_"+k,JSON.stringify(v))}catch(e){}}};
+
+function today(){
+  const m=/^#dia-(\d{1,2})$/.exec(location.hash);
+  if(m) return Math.min(13,Math.max(0,+m[1]-1));
+  const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()).split("-").map(Number);
+  return Math.round((Date.UTC(p[0],p[1]-1,p[2])-Date.UTC(2027,0,11))/864e5);
+}
+let T=today(), cur=Math.min(Math.max(T,0),13), seen=new Set(store.get("seen",[])), flipped=false;
+const open=i=>i<=T;
+
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2600)}
+
+function setCard(i,showFront){
+  cur=i; flipped=!!showFront;
+  $("bd").textContent=dayName(i); $("bn").textContent=`Carta ${i+1} de 14`;
+  $("fi").src=img(i); $("fi").alt=`Carta ${i+1}: ${C[i][1]}`;
+  $("flip").classList.toggle("on",flipped);
+  $("back").classList.toggle("wait",open(i)&&!seen.has(i));
+  $("back").classList.toggle("lock",!open(i));
+  hint(); marca(); renderRow();
+}
+function hint(){
+  const h=$("hint");
+  if(T<0) h.innerHTML=`La primera se abre el <b>lunes 11 de enero</b>.`;
+  else if(!open(cur)) h.innerHTML=`Esta se abre el <b>${dayName(cur).toLowerCase()}</b>.`;
+  else if(!flipped) h.innerHTML=`<b>Toca la carta</b> para darle la vuelta.`;
+  else h.innerHTML=cur===13?`<b>Es la última.</b> Has llegado.`:cur===T?`Esta es la de hoy. Mañana, otra.`:`Toca para volver a girarla.`;
+}
+function marca(){
+  const box=$("marca"), m=store.get("marca",null);
+  const show=flipped&&(cur===0||cur===13);
+  box.classList.toggle("on",show); if(!show) return;
+  if(cur===0){$("mq").textContent="Apunta tu marca. Volverá a salir.";$("mv").value=m??"";$("mr").textContent=m!=null?`Guardado: ${m} sentadillas`:""}
+  else{const r=store.get("revancha",null);$("mq").textContent=m!=null?`El primer día hiciste ${m}. ¿Y hoy?`:"¿Cuántas has hecho hoy?";$("mv").value=r??"";$("mr").textContent=(r!=null&&m!=null)?(r-m>0?`+${r-m}. Has llegado a la última.`:`${r-m}. Revancha pendiente.`):""}
+}
+$("mf").addEventListener("submit",e=>{e.preventDefault();const v=parseInt($("mv").value,10);if(isNaN(v))return;store.set(cur===0?"marca":"revancha",v);marca();if(cur===13)burst(80)});
+
+function renderRow(){
+  const lockSvg='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#a99f8f" stroke-width="2" d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"/></svg>';
+  $("row").innerHTML=C.map((c,i)=>{
+    const o=open(i), s=seen.has(i), cls=["mini",o?"open":"lk",i===cur?"cur":""].join(" ");
+    const lbl=o?(s?`Carta ${i+1}: ${c[1]}`:`Carta ${i+1}, ${dayName(i).toLowerCase()}, sin abrir`):`Carta ${i+1}, se abre el ${dayName(i).toLowerCase()}`;
+    const inner=o&&s?`<img src="${img(i)}" alt="">`:`<span class="k">${11+i}</span><span class="w">${WS[i%7]}</span>${o?"":lockSvg}`;
+    return `<button class="${cls}" data-i="${i}" aria-label="${lbl}">${inner}</button>`;
+  }).join("");
+  const n=Math.max(0,Math.min(T+1,14)), s=seen.size;
+  $("prog").textContent=T<0?"Ninguna abierta todavía":`${s} de 14 abiertas`;
+  $("dots").innerHTML=C.map((_,i)=>`<i class="${seen.has(i)?"o":""}"></i>`).join("");
+}
+$("row").addEventListener("click",e=>{
+  const b=e.target.closest(".mini"); if(!b) return; const i=+b.dataset.i;
+  if(!open(i)){b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");toast(`Se abre el ${dayName(i).toLowerCase()}. Vuelve esa mañana.`);return}
+  setCard(i,seen.has(i)); $("stage").scrollIntoView({behavior:"smooth",block:"center"});
+});
+function scrollToCur(){const b=$("row").querySelector(".cur");b&&b.scrollIntoView({block:"nearest",inline:"center"})}
+$("pv").onclick=()=>$("row").scrollBy({left:-204,behavior:"smooth"});
+$("nx").onclick=()=>$("row").scrollBy({left:204,behavior:"smooth"});
+addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;if(e.key==="ArrowLeft"&&cur>0&&open(cur-1))setCard(cur-1,seen.has(cur-1));if(e.key==="ArrowRight"&&cur<13&&open(cur+1))setCard(cur+1,seen.has(cur+1))});
+
+$("flip").addEventListener("click",()=>{
+  if(!open(cur)){$("stage").animate([{transform:"translateX(0)"},{transform:"translateX(-8px)"},{transform:"translateX(8px)"},{transform:"translateX(0)"}],{duration:380});toast(T<0?"La primera se abre el lunes 11 de enero.":`Se abre el ${dayName(cur).toLowerCase()}.`);return}
+  flipped=!flipped; $("flip").classList.toggle("on",flipped);
+  if(flipped){const first=!seen.has(cur);seen.add(cur);store.set("seen",[...seen]);$("back").classList.remove("wait");setTimeout(()=>burst(first?110:40),380);try{navigator.vibrate&&navigator.vibrate(first?[18,40,18]:12)}catch(e){}}
+  hint(); marca(); renderRow();
+});
+
+/* inclinación con el dedo o el ratón */
+const stage=$("stage"), tilt=$("tilt"), red=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function tiltTo(x,y,on){
+  if(red) return;
+  const rx=(0.5-y)*14, ry=(x-0.5)*18;
+  tilt.style.transform=on?`rotateX(${rx}deg) rotateY(${ry}deg)`:"";
+  document.querySelectorAll(".glare").forEach(g=>{g.style.setProperty("--gx",(flipped?100-x*100:x*100)+"%");g.style.setProperty("--gy",y*100+"%");g.style.setProperty("--go",on?1:0)});
+}
+stage.addEventListener("pointermove",e=>{const r=stage.getBoundingClientRect();tiltTo((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height,true)});
+stage.addEventListener("pointerleave",()=>tiltTo(.5,.5,false));
+
+/* polvo dorado */
+const cv=$("dust"), cx=cv.getContext("2d"); let P=[], dpr=1, run=false;
+function size(){dpr=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr}
+const rs=new ResizeObserver(size); rs.observe(document.body); size();
+const amb=Array.from({length:40},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.4+.3,v:Math.random()*.00025+.00008,a:Math.random()*.5+.15}));
+function burst(n){
+  if(red) return;
+  const r=stage.getBoundingClientRect();
+  for(let k=0;k<n;k++){const side=Math.random();const x=r.left+(side<.5?Math.random()*r.width:(Math.random()<.5?0:r.width)), y=r.top+(side<.5?(Math.random()<.5?0:r.height):Math.random()*r.height);
+    const a=Math.atan2(y-(r.top+r.height/2),x-(r.left+r.width/2)), s=Math.random()*5+2;
+    P.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-2,life:1,r:Math.random()*2.6+1,h:Math.random()*25+35});}
+  if(!run){run=true;requestAnimationFrame(loop)}
+}
+function loop(){
+  cx.setTransform(dpr,0,0,dpr,0,0); cx.clearRect(0,0,innerWidth,innerHeight);
+  for(const d of amb){d.y-=d.v*16;if(d.y<0)d.y=1;cx.fillStyle=`rgba(242,190,80,${d.a})`;cx.beginPath();cx.arc(d.x*innerWidth,d.y*innerHeight,d.r,0,7);cx.fill()}
+  P=P.filter(p=>p.life>0);
+  for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vy+=.12;p.vx*=.98;p.life-=.012;cx.fillStyle=`hsla(${p.h},90%,${60+p.life*20}%,${p.life})`;cx.beginPath();cx.arc(p.x,p.y,p.r*p.life+.4,0,7);cx.fill()}
+  requestAnimationFrame(loop);
+}
+if(!red){run=true;requestAnimationFrame(loop)}
+
+addEventListener("hashchange",()=>{T=today();setCard(Math.min(Math.max(T,0),13),false);scrollToCur()});
+setCard(cur,false); scrollToCur();
+}
+</script>
+</body>
+</html>
