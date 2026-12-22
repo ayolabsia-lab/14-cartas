@@ -109,7 +109,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
   <div class="rowwrap"><div class="row" id="row"></div></div>
   <div class="nav"><button id="pv" aria-label="Anterior">‹</button><button id="nx" aria-label="Siguiente">›</button></div>
 
-  <div class="ig">
+  <div class="ig" id="ig">
     <p>¿Has hecho la carta de hoy? Súbelo y etiquétanos.</p>
     <a class="b" href="https://www.instagram.com/io.genix/" target="_blank" rel="noopener">Abrir @io.genix</a>
   </div>
@@ -119,6 +119,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 <script>
 {
 const C=[["Reto","Tu marca"],["Truco","Plátano al congelador"],["Mito o verdad","«Sin agujetas no ha servido»"],["Juego","Tira un dado"],["Receta","Tortitas de tres"],["Reto a dos","Plancha cara a cara"],["Descanso","Hoy no se entrena"],["Truco","La bolsa, en la puerta"],["Mito o verdad","«Creatina, solo si entrenas»"],["Reto","Baja en tres"],["Receta","Bizcocho en taza"],["Juego","La canción prohibida"],["Juego","Cara o cruz"],["Final","La revancha"]];
+const SHARE=[1,1,0,1,1,1,0,0,0,1,1,1,1,1]; /* sin «etiquétanos» en mitos, descanso y la bolsa */
 const W=["LUNES","MARTES","MIÉRCOLES","JUEVES","VIERNES","SÁBADO","DOMINGO"],WS=["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"];
 const $=i=>document.getElementById(i);
 const dayName=i=>`${W[i%7]} ${11+i}`;
@@ -143,7 +144,7 @@ function setCard(i,showFront){
   $("flip").classList.toggle("on",flipped);
   $("back").classList.toggle("wait",open(i)&&!seen.has(i));
   $("back").classList.toggle("lock",!open(i));
-  hint(); marca(); renderRow();
+  hint(); marca(); renderRow(); $("ig").hidden=!SHARE[cur];
 }
 function hint(){
   const h=$("hint");
